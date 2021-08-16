@@ -1,4 +1,15 @@
 * [Home](https://github.com/NekoHitDev/Ritmin/wiki)
 * [[CatToken|CatToken]]
-* WCA Contract
-  * [[Introduce|WCA - Intro]]
+* [[WCA Contract|WCA - Intro]]
+  * [[Utils code|WCA - Useful things]]
+  * [[Types|WCA - Types]]
+  * [[Operations|WCA - Ops - Intro]]
+    * [[CreateWCA|WCA - Ops - CreateWCA]]
+    * [[onPayment|WCA - Ops - OnPayment]]
+    * [[FinishMilestone|WCA - Ops - FinishMilestone]]
+    * [[FinishWCA|WCA - Ops - FinishWCA]]
+    * [[Refund|WCA - Ops - Refund]]
+    * [[CancelWCA|WCA - Ops - CancelWCA]]
+    * [[QueryWCA|WCA - Ops - QueryWCA]]
+    * [[QueryPurchase|WCA - Ops - QueryPurchase]]
+    * [[AdvanceQuery|WCA - Ops - AdvanceQuery]]
