@@ -1,7 +1,7 @@
 * [Home](https://github.com/NekoHitDev/Ritmin/wiki)
 * [[CatToken|CatToken]]
 * [[WCA Contract|WCA - Intro]]
-  * [[Utils code|WCA - Useful things]]
+  * [[Basic concept|WCA - Basic concept]]
   * [[Types|WCA - Types]]
   * [[Operations|WCA - Ops - Intro]]
     * [[CreateWCA|WCA - Ops - CreateWCA]]
