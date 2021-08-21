@@ -1,6 +1,6 @@
 Each project declared in the WCA contract is called WCA. Each WCA consists of multiple parts. And each part is stored in a separate `StorageMap`.
 
-Depends on the different read/write request on different fields, there are five parts for a single WCA.
+Depends on the different read/write requests on different fields, there are five parts for a single WCA.
 
 ## Storage maps
 
@@ -44,7 +44,7 @@ private static final StorageMap wcaMilestoneMap = CTX.createMap("MS");
 
 ### `wcaId` and `wcaIdentifierMap`
 
-Each wca has an identifier assigned by creator. But the length of the identifier is not fixed, so we cannot use them as a key of `StorageMap`. So internally there is a `wcaId` assigned by the WCA contract when creating a WCA. The `wcaId` came from a internal counter, which key is:
+Each wca has an identifier assigned by the creator. But the length of the identifier is not fixed, so we cannot use them as a key of `StorageMap`. So internally, there is a `wcaId` assigned by the WCA contract when creating a WCA. The `wcaId` came from an internal counter, which key is:
 ```java
 private static final String COUNTER_KEY = "CK";
 ```
@@ -54,11 +54,11 @@ int counter = Storage.get(CTX, COUNTER_KEY).toInteger() + 1;
 wcaIdentifierMap.put(identifier, counter);
 Storage.put(CTX, COUNTER_KEY, counter);
 ```
-The `wcaIdentifierMap` stores a map of identifier to it's `wcaId`. Instead of calculating the sha256 of some concated ByteString, this will save the GAS cost when querying the `wcaId`.
+The `wcaIdentifierMap` stores a map of identifiers to their `wcaId`. Instead of calculating the sha256 of some ByteString, this will save the GAS cost when querying the `wcaId`.
 
 ### `WCAStaticContent` and `wcaStaticContentMap` 
 
-Some fields are WORM (write once read many), they won't or shouldn't be changed after create, like the identifier, description, stake rate of a WCA. Those fields are organized into an object called `WCAStaticContent`:
+Some fields are WORM (write once read many). They won't or shouldn't be changed after create, such as the identifier, description, stake rate of a WCA. Those fields are organized into an object called `WCAStaticContent`:
 ```java
 public class WCAStaticContent {
     public final Hash160 owner;
@@ -71,11 +71,11 @@ public class WCAStaticContent {
     // ...
 ```
 
-For this object, we serialize it and store those bytes into `wcaStaticContentMap` using the `wcaId`.
+We serialize this object and store those bytes into `wcaStaticContentMap` using the `wcaId`.
 
 ### `WCADynamicContent` and `wcaDynamicContentMap`
 
-Some fields need frequent update, so we put those fields into a single object so we can manage them easily. The `WCADynamicContent` object contains info like the timestamp of last update, the index of next TBD milestone, etc.
+Some fields need updates, so we put those fields into a single object to manage them easily. The `WCADynamicContent` object contains info like the timestamp of last update, the index of next TBD milestone, etc.
 ```java
 public class WCADynamicContent {
     public int remainTokenCount;
@@ -85,17 +85,17 @@ public class WCADynamicContent {
     // ...
 ```
 
-The bytes count of this object shouldn't be too big so we can read and rewrite this object without worrying the high GAS cost. This object will be serialized first and then stored into `wcaDynamicContentMap` with the `wcaId`.
+The bytes count of this object shouldn't be too big to read and rewrite this object without worrying about the high GAS cost. This object will be serialized first and then stored into `wcaDynamicContentMap` with the `wcaId`.
 
 ### Purchase record and `wcaPurchaseRecordMap`
 
-The core of purchase record is `<wcaId, buyer's Hash160> -> purchased amount`. The original implementation is a `Map<Hash160, Integer>` hold by the dynamic content, that will rewrite all existing records when adding or deleting one, thus causing a much higher GAS cost when you have a lot of buyers. Also two purchase for one WCA in one block will be conflicted and only one of them will be accepted (each modification result in different Map object, and only one of them will be the valid status, you can't have multiple status in one block), so buyer must query his purchase amount to make sure his transaction is valid.
+The core of the purchase record is `<wcaId, buyer's Hash160> -> purchased amount`. The original implementation is a `Map<Hash160, Integer>` hold by the dynamic content, which will rewrite all existing records when adding or deleting one, thus causing a much higher GAS cost when you have a lot of buyers. Also, two purchase for one WCA in one block will be conflicted, and only one of them will be accepted (each modification result in different Map object, and only one of them will be the valid status, you can't have multiple statuses in one block), so the buyer must query his purchase amount to make sure his transaction is valid.
 
-Replacing that with `StorageMap` will solve all of those issues. Each value in `StorageMap` has a unique key in the storage area of the contract: `<PREFIX><KEY>`, in this case, we have `PR<wcaId><Hash160>` as the full-key, since `"PR"` and `<Hash160>` has fixed length, so we don't run into some issues like `<11101><01> = <11><10101>`, also each buyer has their own key so they won't make other's purchase invalid. Since we don't need to rewrite all existing records when modifying that map, we also save GAS when dealing refund or making new purchase.
+Replacing that with `StorageMap` will solve all of those issues. Each value in `StorageMap` has a unique key in the storage area of the contract: `<PREFIX><KEY>`, in this case, we have `PR<wcaId><Hash160>` as the full-key, since `"PR"` and `<Hash160>` has fixed length, so we don't run into some issues like `<11101><01> = <11><10101>`, also each buyer has their own key so they won't make other's purchase invalid. Since we don't need to rewrite all existing records when modifying that map, we also save GAS when dealing with refunds or making a new purchase.
 
 ### Milestone and `wcaMilestoneMap`
 
-Each WCA has multiple (or at least 1) milestone. Milestones has some fields:
+Each WCA has multiple (or at least 1) milestones. Milestones have some fields:
 ```java
 public class WCAMilestone {
     public String title;
@@ -105,9 +105,9 @@ public class WCAMilestone {
     // ...
 ```
 
-Those milestones will be write into their own keys like the purchase record. So we don't rewrite all of them when updating one of them.
+Those milestones will be written into their own keys like the purchase record. So we don't rewrite all of them when updating one of them.
 
-But you may noticed: when updating a milestone, only `proofOfWork` is changed, but we have to rewrite the whole title and description, which cost unessential GAS usage. This might be a todo.
+But you may notice: when updating a milestone, only `proofOfWork` is changed, but we have to rewrite the whole title and description, which cost unessential GAS usage. For our testing, splitting that into a separate map will introduce additional read and write requests. Unless you have a large text for title and description, the additional read and write requests will introduce 0.06GAS (rewrite 80 bytes, a usual title + description should be around less than 50 chars).
 
 ## WCA Pojo
 
