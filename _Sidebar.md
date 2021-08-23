@@ -2,7 +2,6 @@
 * [[CatToken|CatToken]]
 * [[WCA Contract|WCA - Intro]]
   * [[Basic concept|WCA - Basic concept]]
-  * [[Types|WCA - Types]]
   * [[Operations|WCA - Ops - Intro]]
     * [[CreateWCA|WCA - Ops - CreateWCA]]
     * [[onPayment|WCA - Ops - OnPayment]]
