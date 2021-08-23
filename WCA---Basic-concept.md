@@ -75,7 +75,7 @@ We serialize this object and store those bytes into `wcaStaticContentMap` using 
 
 ### `WCADynamicContent` and `wcaDynamicContentMap`
 
-Some fields need updates, so we put those fields into a single object to manage them easily. The `WCADynamicContent` object contains info like the timestamp of last update, the index of next TBD milestone, etc.
+Some fields need updates, so we put those fields into a single object to manage them easily. The `WCADynamicContent` object contains info like the timestamp of the last update, the index of the next TBD milestone, etc.
 ```java
 public class WCADynamicContent {
     public int remainTokenCount;
@@ -85,11 +85,11 @@ public class WCADynamicContent {
     // ...
 ```
 
-The bytes count of this object shouldn't be too big to read and rewrite this object without worrying about the high GAS cost. This object will be serialized first and then stored into `wcaDynamicContentMap` with the `wcaId`.
+The bytes count of this object should be fairly small to read and rewrite without worrying about the high GAS cost. This object will be serialized first and then stored into `wcaDynamicContentMap` with the `wcaId`.
 
 ### Purchase record and `wcaPurchaseRecordMap`
 
-The core of the purchase record is `<wcaId, buyer's Hash160> -> purchased amount`. The original implementation is a `Map<Hash160, Integer>` hold by the dynamic content, which will rewrite all existing records when adding or deleting one, thus causing a much higher GAS cost when you have a lot of buyers. Also, two purchase for one WCA in one block will be conflicted, and only one of them will be accepted (each modification result in different Map object, and only one of them will be the valid status, you can't have multiple statuses in one block), so the buyer must query his purchase amount to make sure his transaction is valid.
+The core of the purchase record is `<wcaId, buyer's Hash160> -> purchased amount`. The original implementation is a `Map<Hash160, Integer>` hold by the dynamic content, which will rewrite all existing records when adding or deleting one, thus causing a much higher GAS cost when you have a lot of buyers. Also, two purchases for one WCA in one block will be conflicted. Consensus node will accept only one of them (each modification results in a different Map object, and only one of them will be the valid status. You can't have multiple statuses in one block), so the buyer must query his purchase amount to make sure his transaction is valid.
 
 Replacing that with `StorageMap` will solve all of those issues. Each value in `StorageMap` has a unique key in the storage area of the contract: `<PREFIX><KEY>`, in this case, we have `PR<wcaId><Hash160>` as the full-key, since `"PR"` and `<Hash160>` has fixed length, so we don't run into some issues like `<11101><01> = <11><10101>`, also each buyer has their own key so they won't make other's purchase invalid. Since we don't need to rewrite all existing records when modifying that map, we also save GAS when dealing with refunds or making a new purchase.
 
@@ -105,10 +105,12 @@ public class WCAMilestone {
     // ...
 ```
 
-Those milestones will be written into their own keys like the purchase record. So we don't rewrite all of them when updating one of them.
+Those milestones will be written into their own keys, like the purchase record. So we don't rewrite all of them when updating one of them.
 
 But you may notice: when updating a milestone, only `proofOfWork` is changed, but we have to rewrite the whole title and description, which cost unessential GAS usage. For our testing, splitting that into a separate map will introduce additional read and write requests. Unless you have a large text for title and description, the additional read and write requests will introduce 0.06GAS (rewrite 80 bytes, a usual title + description should be around less than 50 chars).
 
 ## WCA Pojo
 
-TODO.
+`WCAPojo` is the interface to access the WCA from the outside. When querying a WCA, the contract will combine all fields into one POJO (plain old java object), so the caller can get all info, like title, description, milestones set up about a wca. Also, since query methods don't write data into the blockchain, so it's ok to do some complicated filter or process since we don't need to pay GAS.
+
+All classes mentioned be before can be found in the next chapter.
