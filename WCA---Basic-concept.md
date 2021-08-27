@@ -112,3 +112,7 @@ But you may notice: when updating a milestone, only `proofOfWork` is changed, bu
 ## WCA Pojo
 
 `WCAPojo` is the interface to access the WCA from the outside. When querying a WCA, the contract will combine all fields into one POJO (plain old java object), so the caller can get all info, like title, description, milestones set up about a wca. Also, since query methods don't write data into the blockchain, so it's ok to do some complicated filter or process since we don't need to pay GAS.
+
+## Status and Stages
+
+TODO
