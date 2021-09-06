@@ -115,4 +115,18 @@ But you may notice: when updating a milestone, only `proofOfWork` is changed, bu
 
 ## Status and Stages
 
-TODO
+To better manage the life-cycle of a WCA, we introduced status and stage. For each WCA, there are three statuses:
+
+1. `PENDING`, waiting for the stake.
+2. `ONGOING`, after paying the stake, and ready to operate.
+3. `FINISHED`, creator finished this WCA.
+
+All WCAs start from `PENDING`, then turning into `ONGOING` by the creator paying the stake. After all tokens are accounted and transferred, the WCA becomes `FINISHED`.
+
+Stages are sub statuses. Now only ONGOING has stages:
+
+1. `Open`, after paying the stake, before the threshold milestone is met.
+2. `Active`, after the threshold milestone is met, before the last milestone is met.
+3. `Ready-To-Finish`, the last milestone is met, the WCA is not finished, but most operations (refund, purchase, etc.) are not applicable.
+
+The conditions will be detailed explained on each operations page.
