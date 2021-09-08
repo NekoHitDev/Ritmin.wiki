@@ -1,9 +1,7 @@
-To use the WCA contract to crowdfund your project, you have to create/declare your project on the contract by creating a WCA (maybe we should considering rename this to avoid ambiguity).
-
-Anyway, to declare your project, you have to invoke this method with the following info as parameters:
+To use the WCA contract to crowdfund your project, you have to create/declare your project on the contract by calling the `declareProject` method. You have to invoke this method with the following info as parameters:
 
 + `Hash160 owner`: Owner's ScriptHash.
-+ `String wcaDescription`: The description of your project.
++ `String projectDescription`: The description of your project.
 + `int stakePer100Token`: Stake rate represented in fraction.
 + `int maxTokenSoldCount`: Max token sold count represented in fraction.
 + `String[] milestoneTitles`: Titles of your milestones.
