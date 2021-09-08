@@ -9,6 +9,6 @@
     * [[FinishProject|WCA - Ops - FinishProject]]
     * [[Refund|WCA - Ops - Refund]]
     * [[CancelProject|WCA - Ops - CancelProject]]
-    * [[QueryWCA|WCA - Ops - QueryWCA]]
+    * [[QueryProject|WCA - Ops - QueryProject]]
     * [[QueryPurchase|WCA - Ops - QueryPurchase]]
     * [[AdvanceQuery|WCA - Ops - AdvanceQuery]]
