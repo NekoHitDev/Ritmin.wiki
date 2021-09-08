@@ -7,22 +7,22 @@ Invoke the `transfer` method on the NEP-17 contract with the following parameter
 + `Hash160 from`: Your account ScriptHash.
 + `Hash160 to`: The contract ScriptHash.
 + `int amount`: How much you transfer.
-+ `String identifier`: The identifier of the wca/project.
++ `String identifier`: The identifier of the project.
 
-Then the NEP-17 contract will notice the `to` address is a contract, and it will call the `onNep17Payment` method to our contract. In that method, the wca contract will find the wca/project by your identifier. If the from address is the project owner, then invoke the staking process, otherwise invoke the purchase process. Before those processes, there are some basic checks:
+Then the NEP-17 contract will notice the `to` address is a contract, and it will call the `onNep17Payment` method to our contract. In that method, the WCA contract will find the project by your identifier. If the from address is the project owner, then invoke the staking process, otherwise invoke the purchase process. Before those processes, there are some basic checks:
 + The caller address must be CatToken address.
 + The amount must be a positive number.
 + The identifier must exist.
 
 When staking:
-+ Your wca/project must be `PENDING`, which is waiting for staking.
++ Your project must be `PENDING`, which is waiting for staking.
 + You must pay the stake in one shot with the correct amount of tokens.
 
-After staking, your wca/project will become `ONGOING`, which is ready to go.
+After staking, your project will become `ONGOING`, which is ready to go.
 
 When purchasing:
-+ The wca/project must be `ONGOING`, and the stage must not be `Ready-To-Finish`.
-+ The wca/project has sufficient remained amount for your purchase.
++ The project must be `ONGOING`, and the stage must not be `Ready-To-Finish`.
++ The project has sufficient remained amount for your purchase.
 
 You can make multiple purchases, and the contract will add them together as one single record.
  
