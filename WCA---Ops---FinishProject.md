@@ -7,6 +7,7 @@ There are 3 ways to finish a project:
 No matter who called this function, the signer has to pay the GAS fee used to account for tokens and make the transaction.
 
 To finish a project, you only need the identifier.
++ `String identifier`, the identifier of your project.
 
 The condition requirements are:
 + The project must be `ONGOING`.
