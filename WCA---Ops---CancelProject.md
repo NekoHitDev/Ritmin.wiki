@@ -1,4 +1,4 @@
-Unlike finish WCA, if you don't want to keep doing on the project, you can cancel it before you reach the threshold milestone.
+Unlike finish project, if you don't want to keep doing on the project, you can cancel it before you reach the threshold milestone.
 
 Cancel a project will remove it from the contract and the token will be transferred to everyone, with no punishment.
 
