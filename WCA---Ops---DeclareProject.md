@@ -2,6 +2,7 @@ To use the WCA contract to crowdfund your project, you have to create/declare yo
 
 + `Hash160 owner`: Owner's ScriptHash.
 + `String projectDescription`: The description of your project.
++ `Hash160 tokenHash`: Which token do you want to use in your project.
 + `int stakePer100Token`: Stake rate represented in fraction.
 + `int maxTokenSoldCount`: Max token sold count represented in fraction.
 + `String[] milestoneTitles`: Titles of your milestones.
